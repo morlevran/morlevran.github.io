@@ -395,3 +395,6 @@ main:focus-visible, section:focus-visible { outline-offset: -3px; }
 }
 .lang-switch:hover { background: rgb(255 255 255 / 15%); }
 .lang-switch .flag { width: 2.4rem; height: 1.2rem; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / 25%); }
+
+.card h4 { margin: 1rem 0 0.25rem; font-size: 1.1rem; }
+.card h4 + p { margin-top: 0; }

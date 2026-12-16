@@ -122,6 +122,11 @@
       body.appendChild(list);
     }
 
+    (project.sections || []).forEach(function (section) {
+      body.appendChild(withText('h4', section.title));
+      body.appendChild(withText('p', section.text));
+    });
+
     if (project.screenshots && project.screenshots.length) {
       var gallery = el('ul', 'shots');
       project.screenshots.forEach(function (shot) {
@@ -187,7 +192,7 @@
     if (!en) return project;
     var copy = {};
     Object.keys(project).forEach(function (key) { copy[key] = project[key]; });
-    ['name', 'platform', 'status', 'description', 'features'].forEach(function (key) { copy[key] = en[key]; });
+    ['name', 'platform', 'status', 'description', 'features', 'sections'].forEach(function (key) { copy[key] = en[key]; });
     copy.screenshots = (project.screenshots || []).map(function (shot, i) {
       return { src: shot.src, width: shot.width, height: shot.height, alt: (en.alts && en.alts[i]) || shot.alt };
     });
