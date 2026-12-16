@@ -121,9 +121,6 @@ window.SITE_PROJECTS = [
     status: '',
     description: 'חייגן עם כפתורים ומספרים גדולים במיוחד, שקל לראות וללחוץ עליהם.',
     features: [],
-    sections: [
-      { title: 'מצב נהיגה', text: 'כשהטלפון מתחבר ל-[[Bluetooth]] של הרכב, האפליקציה מזהה את זה ועוברת למצב נהיגה: לחיצה על איש קשר מחייגת מיד, בלי מסך אישור, והמסך נשאר דלוק זמן ארוך יותר. אפשר לבחור אילו מכשירי [[Bluetooth]] נחשבים רכב, ולבקש שהאפליקציה תשאל לפני כל מעבר. כשהחיבור נפסק, ההגדרות חוזרות בדיוק כמו שהיו.' }
-    ],
     screenshots: [
       { src: 'images/dialer-1.webp', width: 540, height: 1140, alt: 'מסך הבית בטלפון עם כפתורי תמונה גדולים לאנשי קשר לדוגמה' },
       { src: 'images/dialer-2.webp', width: 540, height: 1140, alt: 'מסך הפתיחה: הסבר וכפתור גדול ליצירת כפתורי חיוג' },
@@ -135,9 +132,6 @@ window.SITE_PROJECTS = [
       status: '',
       description: 'A dialer with extra-large buttons and numbers that are easy to see and tap.',
       features: [],
-      sections: [
-        { title: 'Car Mode', text: 'When the phone connects to the car over Bluetooth, the app notices and switches to a driving setup: tapping a contact dials at once, with no confirmation screen, and the screen stays on for longer. You choose which Bluetooth devices count as the car, and can ask the app to check with you first. When the connection ends, the settings go back exactly as they were.' }
-      ],
       alts: [
         'Home screen on the phone, with big photo buttons for sample contacts',
         'Welcome screen: an explanation and a big button for creating dial buttons',
