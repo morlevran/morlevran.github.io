@@ -1,0 +1,397 @@
+/* ---------- צבעים ---------- */
+:root {
+  --cobalt: #1240e0;
+  --navy: #0a1a5c;
+  --sky: #eef2ff;
+  --yellow: #ffcf33;
+  --white: #ffffff;
+
+  --bg: #ffffff;
+  --bg-alt: #eef2ff;
+  --card: #ffffff;
+  --text: #0a1a5c;
+  --heading: #0a1a5c;
+  --link: #1240e0;
+  --border: #c5cff2;
+  --field-border: #5b6794;
+  --error: #b00020;
+  --brand-bg: #1240e0;
+  --brand-text: #ffffff;
+  --focus: #1240e0;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1030;
+    --bg-alt: #121a45;
+    --card: #141d4d;
+    --text: #e8ecff;
+    --heading: #ffffff;
+    --link: #a9bcff;
+    --border: #34428a;
+    --field-border: #8d9bd8;
+    --error: #ff9d9d;
+    --brand-bg: #0f35bd;
+    --focus: #ffcf33;
+    color-scheme: dark;
+  }
+}
+
+/* ניגודיות גבוהה: גוברת גם על מצב כהה */
+:root.high-contrast {
+  --bg: #000000;
+  --bg-alt: #000000;
+  --card: #000000;
+  --text: #ffffff;
+  --heading: #ffffff;
+  --link: #ffff00;
+  --border: #ffffff;
+  --field-border: #ffffff;
+  --error: #ffb3b3;
+  --brand-bg: #000000;
+  --brand-text: #ffffff;
+  --yellow: #ffff00;
+  --focus: #ffff00;
+  color-scheme: dark;
+}
+
+/* ---------- בסיס ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 106.25% = 17px כברירת מחדל, ומכבד את הגדרת הגופן של הדפדפן */
+html {
+  font-size: 106.25%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-block: 1rem 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Assistant, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  font-family: Rubik, Arial, sans-serif;
+  color: var(--heading);
+  line-height: 1.25;
+  margin: 0 0 0.6em;
+}
+h1 { font-size: 2.5rem; font-weight: 800; }
+h2 { font-size: 1.9rem; font-weight: 700; }
+h3 { font-size: 1.35rem; font-weight: 700; }
+p { margin: 0 0 1rem; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+
+[hidden] { display: none !important; }
+
+.wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+.wrap.narrow { width: min(100% - 2rem, 42rem); }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+main:focus-visible, section:focus-visible { outline-offset: -3px; }
+
+.site-header :focus-visible,
+.hero :focus-visible,
+.site-footer :focus-visible { outline-color: var(--yellow); }
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -20rem;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--yellow);
+  color: #0a1a5c;
+  font-weight: 700;
+  border-radius: 0.5rem;
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* ---------- כותרת עליונה ---------- */
+.site-header, .hero, .site-footer {
+  background: var(--brand-bg);
+  color: var(--brand-text);
+}
+.site-header a, .site-footer a { color: var(--brand-text); }
+
+.header-inner, .footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.75rem;
+}
+.brand { margin: 0; font-family: Rubik, Arial, sans-serif; font-weight: 700; font-size: 1.15rem; }
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-list a, .footer-inner a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 0.6rem;
+  font-weight: 600;
+}
+.footer-inner p { margin: 0; }
+
+/* ---------- פתיחה ---------- */
+.hero { padding-block: 2.5rem 3rem; }
+.hero h1 { color: var(--brand-text); }
+.hero-text p { font-size: 1.2rem; max-width: 30rem; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  justify-items: start;
+}
+.hero-art { width: min(100%, 15rem); height: auto; justify-self: center; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 44px;
+  padding: 0.5rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--yellow); border-color: var(--yellow); color: #0a1a5c; }
+.button-outline { border-color: var(--brand-text); color: var(--brand-text); }
+/* ב-hero הקישורים נשארים בצבע הכפתור */
+.hero .button-primary { color: #0a1a5c; }
+
+/* ---------- אזורים ---------- */
+.section { padding-block: 3rem; }
+.section-alt { background: var(--bg-alt); }
+
+/* ---------- כרטיסי פרויקטים ---------- */
+.project-list { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+}
+.card-icon { width: 5rem; height: 5rem; flex: none; }
+.card-logo { border-radius: 1.25rem; object-fit: cover; }
+.card-body { min-width: 0; flex: 1; align-self: stretch; }
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(7rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.shots a { display: block; }
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+.shot-viewer {
+  max-width: min(100vw - 1.5rem, 30rem);
+  max-height: calc(100vh - 1.5rem);
+  padding: 0.75rem;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--field-border);
+  border-radius: 1rem;
+  text-align: center;
+}
+.shot-viewer::backdrop { background: rgb(0 0 0 / 80%); }
+.shot-viewer button {
+  min-height: 44px;
+  min-width: 6rem;
+  margin-bottom: 0.5rem;
+  background: var(--bg-alt);
+  color: var(--text);
+  border: 2px solid var(--field-border);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.shot-viewer img { display: block; max-width: 100%; max-height: calc(100vh - 8rem); margin-inline: auto; }
+.card h3 { margin-bottom: 0.4rem; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.platform { font-weight: 700; }
+.status {
+  padding: 0.15rem 0.75rem;
+  background: var(--yellow);
+  color: #0a1a5c;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.features { margin: 0; padding-inline-start: 1.25rem; }
+.card-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0.75rem 0 0; }
+.card-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.card-body > :last-child { margin-bottom: 0; }
+
+/* ---------- צרו קשר ---------- */
+.contact-list { padding: 0; list-style: none; }
+.contact-list a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+
+.field { margin-bottom: 1rem; }
+.field label { display: block; margin-bottom: 0.25rem; font-weight: 700; }
+.field input, .field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--field-border);
+  border-radius: 0.6rem;
+  font: inherit;
+}
+.field input[type="email"] { text-align: right; }
+.field textarea { resize: vertical; }
+.field [aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+.field-error { margin: 0.25rem 0 0; color: var(--error); font-weight: 700; }
+.field-error:empty { display: none; }
+.form-status { margin-top: 1rem; font-weight: 700; }
+
+/* כפתור צהוב על רקע בהיר צריך מסגרת כהה כדי שגבולותיו ייראו */
+.contact-form .button-primary { border-color: var(--heading); }
+
+/* ---------- תפריט נגישות ---------- */
+.a11y {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 20;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+/* ב-RTL, flex-end הוא צד שמאל */
+.a11y-toggle {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  background: #0a1a5c;
+  border: 3px solid #ffcf33;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.a11y-toggle svg { width: 32px; height: 32px; fill: #ffffff; }
+.a11y-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(16rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--field-border);
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 35%);
+}
+.a11y-panel h2 { font-size: 1.15rem; margin: 0; }
+.a11y-panel button {
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  background: var(--bg-alt);
+  color: var(--text);
+  border: 2px solid var(--field-border);
+  border-radius: 0.6rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.a11y-panel button[aria-pressed="true"] { background: var(--yellow); color: #0a1a5c; }
+.a11y-panel button[aria-pressed="true"]::after { content: " ✓" / ""; }
+.a11y-panel button[aria-disabled="true"] { border-style: dashed; cursor: default; }
+.a11y-status { margin: 0; font-size: 0.9rem; }
+.a11y-status:empty { display: none; }
+
+.site-footer { padding-bottom: 4.5rem; }
+
+/* ---------- ניגודיות גבוהה והדגשת קישורים ---------- */
+.high-contrast .site-header, .high-contrast .site-footer { border-block: 2px solid #ffffff; }
+.high-contrast .button-outline { border-color: #ffffff; }
+
+.highlight-links a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 3px !important;
+  background: #ffcf33 !important;
+  color: #000000 !important;
+  outline-offset: 2px;
+}
+.highlight-links .shots a { outline: 3px solid #ffcf33; }
+
+/* ---------- מסכים רחבים ---------- */
+@media (min-width: 40em) {
+  h1 { font-size: 3.25rem; }
+  .card { flex-direction: row; align-items: flex-start; gap: 1.5rem; }
+}
+@media (min-width: 52em) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- כפתור החלפת שפה ---------- */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.25rem 1rem;
+  background: transparent;
+  color: var(--brand-text);
+  border: 2px solid var(--brand-text);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lang-switch:hover { background: rgb(255 255 255 / 15%); }
+.lang-switch .flag { width: 2.4rem; height: 1.2rem; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / 25%); }
