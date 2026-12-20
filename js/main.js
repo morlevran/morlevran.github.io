@@ -239,6 +239,16 @@
     applyLanguage();
   });
 
+  /* ---------- מונה כניסות נסתר: פועל רק באתר המפורסם, ולא מוצג לגולשים ---------- */
+  var analytics = window.SITE_ANALYTICS || {};
+  if (analytics.goatcounter && /^[a-z0-9-]+$/.test(analytics.goatcounter) && /\.github\.io$/.test(window.location.hostname)) {
+    var counter = el('script');
+    counter.async = true;
+    counter.src = 'https://gc.zgo.at/count.js';
+    counter.setAttribute('data-goatcounter', 'https://' + analytics.goatcounter + '.goatcounter.com/count');
+    document.head.appendChild(counter);
+  }
+
   byId('year').textContent = String(new Date().getFullYear());
   applyLanguage();
 })();

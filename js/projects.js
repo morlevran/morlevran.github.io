@@ -14,6 +14,14 @@ window.SITE_CONTACT = {
 };
 
 /*
+  מונה כניסות נסתר (GoatCounter). כותבים כאן את הקוד שבחרת בהרשמה, למשל 'mor',
+  והמונה יופעל רק באתר המפורסם. השדה ריק = אין מונה.
+*/
+window.SITE_ANALYTICS = {
+  goatcounter: 'mor1'
+};
+
+/*
   show: false מסתיר פרויקט בלי למחוק אותו.
   logo: תמונת לוגו במקום האיור (לא חובה)
   icon: אחד מהאיורים 'times', 'nikud', 'dialer', 'pill', 'tasks'. כל ערך אחר יציג איור כללי.
